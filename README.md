@@ -46,7 +46,7 @@ The schema applies:
 
 The ERD illustrates the database entities, attributes, and relationships.
 
-[View the Entity Relationship Diagram (PDF)](docs/erd.pdf)
+[View the Entity Relationship Diagram (PDF)](docs/ERD.pdf)
 
 ## Technologies
 
