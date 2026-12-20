@@ -2,6 +2,8 @@
 USE bibliotech;
 
 
+-- get loans that are overdue and haven't been returned yet
+
 SELECT
     l.id AS loan_id,
     CONCAT(m.first_name, ' ', m.last_name) AS member_name,
@@ -17,6 +19,7 @@ WHERE l.actual_return_date IS NULL
 ORDER BY days_late DESC;
 
 
+-- show all books that are still borrowed
 
 SELECT
     l.id AS loan_id,
@@ -35,6 +38,7 @@ INNER JOIN books b ON l.book_id = b.id
 WHERE l.actual_return_date IS NULL
 ORDER BY l.expected_return_date ASC;
 
+-- get the borrowing history of a member
 
 
 SELECT
@@ -51,7 +55,7 @@ WHERE m.id = 3
 ORDER BY l.loan_date DESC;
 
 
-
+-- find books that nobody has borrowed
 SELECT
     b.id,
     b.title,
@@ -63,6 +67,8 @@ LEFT JOIN loans l ON b.id = l.book_id
 WHERE l.id IS NULL
 ORDER BY b.title ASC;
 
+
+-- show the five most borrowed books
 
 SELECT
     b.id,
@@ -76,6 +82,7 @@ ORDER BY total_loans DESC
 LIMIT 5;
 
 
+-- find the members who borrow the most books
 SELECT
     m.id,
     CONCAT(m.first_name, ' ', m.last_name) AS member_name,
@@ -88,6 +95,7 @@ ORDER BY total_loans DESC
 LIMIT 5;
 
 
+-- count books and copies in each category
 SELECT
     c.id,
     c.label AS category,
@@ -100,6 +108,8 @@ GROUP BY c.id, c.label
 ORDER BY total_copies DESC;
 
 
+-- calculate the average time taken to return a book
+
 SELECT
     COUNT(*) AS returned_loans,
     ROUND(AVG(DATEDIFF(actual_return_date, loan_date)), 2)
@@ -108,6 +118,8 @@ FROM loans
 WHERE actual_return_date IS NOT NULL;
 
 
+
+-- show categories with at least two loans
 
 SELECT
     c.id,
